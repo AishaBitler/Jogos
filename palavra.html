@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Descubra a Palavra</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: rgb(79, 141, 160);
+    }
+
+    h1 {
+      text-align: center;
+      color: white;
+      margin-top: 40px;
+    }
+
+    .container {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin-top: 50px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      width: 300px;
+      transition: 0.3s;
+    }
+
+    input {
+      display: block;
+      margin: 10px auto;
+      padding: 10px;
+      width: 90%;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      padding: 12px 25px;
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      background-color: rgb(79, 141, 160);
+      color: white;
+      margin-top: 10px;
+    }
+
+    .titulo {
+      font-weight: bold;
+      margin-bottom: 15px;
+      font-size: 20px;
+      color: rgb(79, 141, 160);
+    }
+
+    .palavra {
+      font-size: 28px;
+      margin-top: 15px;
+      letter-spacing: 5px;
+    }
+
+    .dica {
+      margin-top: 10px;
+    }
+
+    .letras {
+      margin-top: 15px;
+      font-size: 18px;
+      color: #555;
+    }
+
+    /* 🎬 Animações */
+    .acerto {
+      animation: acerto 0.4s;
+    }
+
+    .erro {
+      animation: erro 0.4s;
+    }
+
+    @keyframes acerto {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); background: #c8f7c5; }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes erro {
+      0% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+      75% { transform: translateX(-5px); }
+      100% { transform: translateX(0); background: #f7c5c5; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1> Descubra a Palavra</h1>
+
+  <div class="container">
+
+    <div class="card">
+      <div class="titulo">Jogador 1</div>
+
+      <input type="password" id="palavra" placeholder="Digite a palavra">
+      <input type="text" id="dica" placeholder="Digite a dica">
+
+      <button onclick="iniciarJogo()">Iniciar jogo</button>
+    </div>
+
+    <div class="card" id="cardJogo">
+      <div class="titulo">Jogador 2</div>
+
+      <div class="dica">
+        Dica: <span id="mostrarDica"></span>
+      </div>
+
+      <div class="palavra" id="mostrarPalavra"></div>
+
+      <button onclick="chutarLetra()">Chutar letra</button>
+
+      <!-- Letras usadas -->
+      <div class="letras">
+        Letras usadas: <span id="letrasUsadas"></span>
+      </div>
+    </div>
+
+  </div>
+
+<script>
+  let palavraSecreta = "";
+
+  let palavraOculta = [];
+
+  let letrasUsadas = [];
+
+  function iniciarJogo() {
+
+    palavraSecreta = document.getElementById("palavra").value.toLowerCase();
+
+    let dica = document.getElementById("dica").value;
+
+    palavraOculta = [];
+    letrasUsadas = [];
+
+    for (let i = 0; i < palavraSecreta.length; i++) {
+      palavraOculta.push("_");
+    }
+
+    document.getElementById("mostrarDica").innerText = dica;
+
+    document.getElementById("mostrarPalavra").innerText = palavraOculta.join(" ");
+
+    document.getElementById("letrasUsadas").innerText = "";
+  }
+
+  function chutarLetra() {
+
+    let letra = prompt("Digite uma letra:");
+
+    if (!letra) return;
+
+    letra = letra.toLowerCase();
+
+    if (letrasUsadas.includes(letra)) {
+      alert("Você já usou essa letra!");
+      return;
+    }
+
+    letrasUsadas.push(letra);
+
+    document.getElementById("letrasUsadas").innerText = letrasUsadas.join(", ");
+
+    let acertou = false;
+
+    for (let i = 0; i < palavraSecreta.length; i++) {
+      if (palavraSecreta[i] === letra) {
+        palavraOculta[i] = letra;
+        acertou = true;
+      }
+    }
+
+    document.getElementById("mostrarPalavra").innerText = palavraOculta.join(" ");
+
+    const card = document.getElementById("cardJogo");
+
+    if (acertou) {
+      card.classList.add("acerto");
+      setTimeout(() => card.classList.remove("acerto"), 400);
+    } else {
+      card.classList.add("erro");
+      setTimeout(() => card.classList.remove("erro"), 400);
+    }
+
+    if (!palavraOculta.includes("_")) {
+      setTimeout(() => {
+        alert("Parabéns! Você descobriu a palavra!");
+      }, 300);
+    }
+  }
+</script>
+</body>
+</html>
